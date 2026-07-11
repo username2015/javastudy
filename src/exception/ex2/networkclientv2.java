@@ -1,0 +1,41 @@
+package exception.ex1;
+
+public class networkclientv1 {
+    private final String address;
+    public boolean connecterror;
+    public boolean senderror;
+
+    public networkclientv1(String address) {
+        this.address = address;
+    }
+
+    public String connect(){
+        if(connecterror){
+            System.out.println(address + " 서버 연결 실패");
+            return "connecterror";
+        }
+        //연결 성공
+        System.out.println(address + " 서버 연결 성공");
+        return "success";
+    }
+    public String send(String data){
+        if(senderror){
+            System.out.println(address + " 서버에 데이터 전송 실패 : " + data);
+            return "senderror";
+        }
+        //전송 성공
+        System.out.println(address + " 서버에 데이터 전송: " + data);
+        return "success";
+    }
+    public void disconnect(){
+        System.out.println(address + " 서버 연결 해제");
+    }
+    public void initerror(String data){
+        if(data.contains("error1")){
+            connecterror = true;
+        }
+        if(data.contains("error2")){
+            senderror = true;
+        }
+    }
+}
